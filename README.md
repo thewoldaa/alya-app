@@ -1,6 +1,13 @@
-# Alya 2.1 — teman ngobrol di HP
+# Alya Lembut 2.1.1 — teman ngobrol di HP
 
-Alya adalah aplikasi Android native Kotlin (Jetpack Compose) dengan tiga mode pikiran:
+> **Bisa berdampingan dengan versi lama.** Versi ini sengaja memakai identitas berbeda supaya tidak bentrok/timpa-menimpa saat dipasang bersama versi sebelumnya:
+> - Nama di launcher: **Alya Lembut** (versi lama: `Alya`)
+> - Package / applicationId: `com.craftkal.alyalembut` (lama: `com.craftkal.alya`)
+> - Penyimpanan: file SharedPreferences `alya_lembut_v21` dengan awalan kunci `alya_lembut_v21_` (lama memakai nama & kunci berbeda), termasuk riwayat chat per mode.
+>
+> Jadi kedua APK bisa terpasang sekaligus di HP yang sama, masing-masing dengan data sendiri.
+
+Alya Lembut adalah aplikasi Android native Kotlin (Jetpack Compose) dengan tiga mode pikiran:
 
 - **Asisten** — sigap dan rapi. Di mode ini ada tombol **“Hey Alya”**: saat aktif, bilang *“Hey Alya, …”* dan Alya langsung menjawab sebagai asisten (kata panggilnya dibuang, sisanya jadi pertanyaan, jawabannya dibacakan). Kata panggil hanya didengarkan saat aplikasi terbuka.
 - **Expert** — mendalam dan terstruktur untuk membedah masalah.
@@ -32,7 +39,7 @@ Di **Atur → Sambungan otak Alya** ada tiga pilihan:
 ## Build APK (GitHub Actions)
 
 Sudah ada di `.github/workflows/build.yml`. Setiap push / jalankan manual dari tab **Actions**,
-artifact **`alya-apk`** (`app-debug.apk`) siap diunduh. Untuk rilis, jalankan:
+artifact **`alya-lembut-apk`** (`app-debug.apk`, isinya Alya Lembut) siap diunduh. Untuk rilis, jalankan:
 
 ```
 gradle assembleRelease

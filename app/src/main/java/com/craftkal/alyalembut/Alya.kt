@@ -1,4 +1,4 @@
-package com.craftkal.alya
+package com.craftkal.alyalembut
 
 import android.content.SharedPreferences
 import android.util.Base64
@@ -55,8 +55,11 @@ enum class Mode(
 }
 
 class Store(private val p: SharedPreferences) {
-    operator fun get(k: String, d: String = "") = p.getString(k, d) ?: d
-    operator fun set(k: String, v: String) = p.edit().putString(k, v).apply()
+    // Prefix khusus versi ini: semua kunci penyimpanan berbeda dari versi lama.
+    private fun key(k: String) = "alya_lembut_v21_$k"
+
+    operator fun get(k: String, d: String = "") = p.getString(key(k), d) ?: d
+    operator fun set(k: String, v: String) = p.edit().putString(key(k), v).apply()
 
     fun load(m: Mode): List<Msg> {
         val a = runCatching { JSONArray(this["h_${m.name}", "[]"]) }.getOrDefault(JSONArray())
@@ -198,7 +201,7 @@ object Llm {
                             val res = call(
                                 "$ZEN/chat/completions", "Bearer public",
                                 chatBody(model, mode, recent, name),
-                                extra = mapOf("User-Agent" to "opencode/1.18.0 AlyaAndroid"),
+                                extra = mapOf("User-Agent" to "opencode/1.18.0 AlyaLembutAndroid"),
                             )
                             answer = Answer(parseChat(res), true)
                             break

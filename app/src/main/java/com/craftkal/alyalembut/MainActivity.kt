@@ -1,4 +1,4 @@
-package com.craftkal.alya
+package com.craftkal.alyalembut
 
 import android.Manifest
 import android.content.Intent
@@ -114,7 +114,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        store = Store(getSharedPreferences("alya", MODE_PRIVATE))
+        store = Store(getSharedPreferences("alya_lembut_v21", MODE_PRIVATE))
         tts = TextToSpeech(this) {
             if (it == TextToSpeech.SUCCESS) tts?.language = Locale("id", "ID")
         }
@@ -155,7 +155,7 @@ class MainActivity : ComponentActivity() {
             if (keep) store.save(m, store.load(m) + Msg(false, answer))
             busy = false
             if (mode == m) chat.add(Msg(false, answer))
-            if (fromVoice || speakOn()) tts?.speak(answer, TextToSpeech.QUEUE_FLUSH, null, "alya")
+            if (fromVoice || speakOn()) tts?.speak(answer, TextToSpeech.QUEUE_FLUSH, null, "alya-lembut")
         }
         if (text.isEmpty()) { // sapaan saja: dijawab langsung, tanpa jaringan
             chat.add(Msg(true, raw.trim()))
